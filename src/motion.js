@@ -20,54 +20,80 @@
   );
 
   const active = new Set();
-  const seen = new WeakSet();
+  let seen = new WeakSet();
+  const byElement = new WeakMap();
   let observer;
+  let exitObserver;
   function reveal(element, delay = 0) {
     if (preference.matches || seen.has(element) || !element.animate) return;
     seen.add(element);
+    if (element.contains(document.activeElement)) return;
+    byElement.get(element)?.cancel();
     const animation = element.animate(
       [
-        { opacity: 0, transform: "translateY(20px)" },
+        { opacity: 0, transform: "translateY(36px)" },
         { opacity: 1, transform: "translateY(0)" },
       ],
       {
-        duration: 420,
+        duration: 600,
         delay,
         easing: "cubic-bezier(.22,1,.36,1)",
         fill: "backwards",
       },
     );
+    byElement.set(element, animation);
     active.add(animation);
     animation.finished.catch(() => {}).finally(() => active.delete(animation));
   }
   const hero = [
     ...document.querySelectorAll(".hero > div:first-child > *, .hero-art"),
   ];
-  hero.forEach((element, index) => reveal(element, index * 55));
-  if (!preference.matches && "IntersectionObserver" in window) {
+  const targets = [
+    ...hero,
+    ...document.querySelectorAll(
+      "main > .section > h2, .section-intro, .flow h3, .flow li, .flow .note, #benefits .card, .fleet-section .container > *, .tools .card, .offline, .pricing > *, .contact .container > *, .footer-inner > *, .video-frame",
+    ),
+  ];
+  hero.forEach((element, index) => reveal(element, index * 80));
+  if ("IntersectionObserver" in window) {
     observer = new IntersectionObserver(
       (entries) => {
         entries
-          .filter((entry) => entry.isIntersecting)
-          .forEach((entry, index) => {
-            reveal(entry.target, Math.min(index % 3, 2) * 55);
-            observer.unobserve(entry.target);
+          .filter(
+            (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.15,
+          )
+          .forEach((entry, index) => reveal(entry.target, (index % 3) * 80));
+      },
+      { threshold: [0, 0.15], rootMargin: "0px 0px -72px 0px" },
+    );
+    // Re-arm only after a complete viewport exit, avoiding flicker at the reveal threshold.
+    exitObserver = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => !entry.isIntersecting)
+          .forEach((entry) => {
+            seen.delete(entry.target);
+            byElement.get(entry.target)?.cancel();
           });
       },
-      { threshold: 0.08 },
+      { threshold: 0 },
     );
-    // Avoid nested animations (e.g. a whole flow card and its individual steps).
-    document
-      .querySelectorAll(
-        "main > .section > h2, .section-intro, .flow h3, .flow li, .flow .note, #benefits .card, .fleet-section .container > *, .tools .card, .offline, .pricing > *, .contact .container > *, .footer-inner > *, .video-frame",
-      )
-      .forEach((element) => observer.observe(element));
+    if (!preference.matches)
+      targets.forEach((element) => {
+        exitObserver.observe(element);
+        observer.observe(element);
+      });
   }
   preference.addEventListener("change", (event) => {
-    if (event.matches) {
-      observer?.disconnect();
-      active.forEach((animation) => animation.cancel());
-    }
+    observer?.disconnect();
+    exitObserver?.disconnect();
+    active.forEach((animation) => animation.cancel());
+    seen = new WeakSet();
+    if (!event.matches)
+      targets.forEach((element) => {
+        exitObserver?.observe(element);
+        observer?.observe(element);
+      });
   });
   // Keyboard users should never focus an element while its entry is transparent.
   document.addEventListener("focusin", () =>

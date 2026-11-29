@@ -10,6 +10,15 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(() => {
+    window.revealCounts = new WeakMap();
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function (frames, options) {
+      if (options?.duration === 600)
+        window.revealCounts.set(this, (window.revealCounts.get(this) || 0) + 1);
+      return original.call(this, frames, options);
+    };
+  });
   await page.goto(`${base}/en/`);
   for (const selector of [".hero-bus", ".hero-road", ".hero-shield"]) {
     assert.ok(
@@ -66,6 +75,47 @@ try {
       .evaluate((el) => getComputedStyle(el).opacity),
     "1",
   );
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const selector of [
+      "#benefits .card",
+      ".price-card",
+      "#contact-form",
+    ]) {
+      const target = page.locator(selector).first();
+      for (let visit = 0; visit < 3; visit++) {
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+        await page.evaluate(
+          () =>
+            new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            ),
+        );
+        const before = await target.evaluate(
+          (el) => window.revealCounts.get(el) || 0,
+        );
+        await target.evaluate((el) =>
+          el.scrollIntoView({ behavior: "instant", block: "center" }),
+        );
+        await page.waitForFunction(
+          ({ selector, before }) =>
+            (window.revealCounts.get(document.querySelector(selector)) || 0) >
+            before,
+          { selector, before },
+        );
+        await page.waitForFunction(
+          (selector) =>
+            document.querySelector(selector).getAnimations().length === 0,
+          selector,
+        );
+        assert.equal(
+          await target.evaluate((el) => getComputedStyle(el).opacity),
+          "1",
+        );
+      }
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${base}/es/`);
   assert.equal(await toggle.textContent(), "Pausar animación");
   await toggle.click();
@@ -79,6 +129,19 @@ try {
       .locator("#contact-form")
       .evaluate((el) => getComputedStyle(el).opacity),
     "1",
+  );
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page
+    .locator("#benefits .card")
+    .first()
+    .evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "center" }),
+    );
+  await page.waitForFunction(() =>
+    document
+      .querySelector("#benefits .card")
+      .getAnimations()
+      .some((a) => a.playState === "running"),
   );
   assert.deepEqual(errors, []);
   await context.close();

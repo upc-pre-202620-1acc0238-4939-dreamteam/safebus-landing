@@ -81,7 +81,7 @@ Las páginas de términos resumen únicamente el alcance y uso de datos del info
 
 ## Verificación
 
-El acabado visual está separado en `src/polish.css` y `src/motion.js`. El build los combina con los recursos existentes, sin rutas nuevas ni dependencias adicionales. Conserva los tokens, logo y contenidos bilingües. Los glows usan los colores actuales de marca; las entradas de todas las secciones se ejecutan una sola vez (420 ms con escalonado de 55 ms). La escena del Hero anima bus, carretera, escudo y teléfono mientras está visible, incluye un control bilingüe de pausa y se detiene fuera de pantalla o en una pestaña oculta. `prefers-reduced-motion` desactiva las animaciones. El contenido sigue visible sin JavaScript. Los estados visuales del formulario usan `data-state`, sin modificar validaciones ni el contrato de la API.
+El acabado visual está separado en `src/polish.css` y `src/motion.js`. El build los combina con los recursos existentes, sin rutas nuevas ni dependencias adicionales. Conserva los tokens, logo y contenidos bilingües. Los glows usan los colores actuales de marca; las entradas de todas las secciones se repiten tras salir completamente de pantalla y volver a entrar (600 ms, desplazamiento de 36 px y escalonado de 80 ms). Se activan cuando al menos el 15 % del elemento entra en el área de lectura, con un margen inferior de 72 px. La escena del Hero anima bus, carretera, escudo y teléfono mientras está visible, incluye un control bilingüe de pausa y se detiene fuera de pantalla o en una pestaña oculta. `prefers-reduced-motion` desactiva las animaciones. El contenido sigue visible sin JavaScript. Los estados visuales del formulario usan `data-state`, sin modificar validaciones ni el contrato de la API.
 
 ```powershell
 npm test
