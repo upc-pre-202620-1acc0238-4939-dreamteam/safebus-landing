@@ -1,0 +1,292 @@
+/* Visual enhancement layer. Brand, typography and existing spacing tokens stay unchanged. */
+header {
+  transition:
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+header.is-scrolled {
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--primary) 8%, transparent);
+}
+@supports (backdrop-filter: blur(16px)) {
+  header.is-scrolled {
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(16px);
+  }
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 16px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+  background:
+    radial-gradient(
+      ellipse at 85% 35%,
+      color-mix(in srgb, var(--secondary) 9%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse at 50% 75%,
+      color-mix(in srgb, var(--container) 65%, transparent),
+      transparent 60%
+    );
+}
+.hero-art {
+  box-shadow: 0 24px 48px -24px
+    color-mix(in srgb, var(--primary) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 10%, var(--container));
+}
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--primary) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--primary) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+.hero-phone {
+  z-index: 1;
+  box-shadow: 0 16px 32px -16px
+    color-mix(in srgb, var(--primary) 30%, transparent);
+}
+.hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+}
+.hero .eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  background: var(--secondary);
+  border-radius: 50%;
+}
+.card,
+.phone {
+  box-shadow: 0 8px 24px -20px
+    color-mix(in srgb, var(--primary) 20%, transparent);
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.icon-box {
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+.button {
+  position: relative;
+  transition:
+    transform 180ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.primary {
+  background-image: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--surface) 7%, transparent),
+    transparent 65%
+  );
+  box-shadow: 0 6px 16px -10px var(--primary);
+}
+.button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+.button:focus-visible {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--secondary) 12%, transparent);
+}
+.languages a,
+.desktop-nav a,
+.menu-toggle,
+.mobile-menu > a {
+  border-radius: 8px;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+.languages a[aria-current] {
+  background: color-mix(in srgb, var(--container) 55%, transparent);
+}
+footer .languages a[aria-current] {
+  background: color-mix(in srgb, var(--surface) 12%, transparent);
+}
+.menu-toggle[aria-expanded="true"] {
+  background: var(--container);
+}
+.mobile-menu {
+  transform-origin: top;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    display 200ms allow-discrete;
+}
+.mobile-menu[hidden] {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+@starting-style {
+  .mobile-menu:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.price-card {
+  position: relative;
+  border-color: var(--secondary);
+  border-top: 4px solid var(--secondary);
+  background: linear-gradient(145deg, var(--surface) 55%, var(--container));
+  box-shadow: 0 20px 48px -28px
+    color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.price-card h3 {
+  line-height: 1.25;
+}
+.price-card > p:nth-of-type(2) {
+  display: inline-flex;
+  padding: var(--sm) var(--md);
+  border-radius: 8px;
+  background: var(--container);
+  color: var(--primary);
+  font-weight: 600;
+}
+.price-card .button {
+  display: flex;
+  margin-top: var(--sm);
+}
+.contact-form:focus-within {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--surface) 15%, transparent);
+}
+.field input {
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+.field input:focus-visible {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--secondary) 10%, transparent);
+}
+.contact-form[data-state="error"] #form-status:not(:empty) {
+  border-inline-start: 4px solid var(--primary);
+}
+.contact-form[data-state="success"] #form-status:not(:empty) {
+  border-inline-start: 4px solid var(--secondary);
+}
+.contact-form[data-state="success"] #form-status::before {
+  content: "✓";
+  display: block;
+  color: var(--secondary);
+  font-size: 24px;
+  font-weight: 700;
+}
+.contact-form[data-state="loading"] button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-inline-end: var(--sm);
+  border: 2px solid color-mix(in srgb, var(--surface) 40%, transparent);
+  border-top-color: var(--surface);
+  border-radius: 50%;
+  animation: loading-turn 800ms linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:not(.contact-form):hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary);
+    box-shadow: 0 16px 36px -20px
+      color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+  .card:hover .icon-box {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+  }
+  .button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -10px var(--primary);
+  }
+  .button:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+  }
+  .languages a:hover,
+  .mobile-menu > a:hover,
+  .menu-toggle:hover {
+    background: var(--container);
+    color: var(--primary);
+  }
+}
+@keyframes loading-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes status-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Finite motion settles within five seconds; no perpetual decorative animation. */
+  .hero-phone {
+    animation: phone-float 2200ms ease-in-out 2;
+  }
+  .hero-phone .case .icon {
+    animation: status-breathe 1800ms ease-in-out 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .button,
+  .card,
+  .icon-box {
+    transform: none !important;
+  }
+}
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  header {
+    position: static;
+  }
+}

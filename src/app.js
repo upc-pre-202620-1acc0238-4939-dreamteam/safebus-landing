@@ -84,6 +84,7 @@ if (form) {
     if (completed) {
       completed = false;
       status.textContent = "";
+      form.dataset.state = "idle";
     }
   });
   form.addEventListener("submit", async (event) => {
@@ -108,6 +109,7 @@ if (form) {
       }
     }
     if (errors.length) {
+      form.dataset.state = "error";
       form.elements[errors[0]].focus();
       return;
     }
@@ -115,6 +117,7 @@ if (form) {
     if (lastPayload && serialized !== lastPayload)
       submissionId = crypto.randomUUID();
     lastPayload = serialized;
+    form.dataset.state = "loading";
     submit.disabled = true;
     submit.textContent = messages.sending;
     status.textContent = "";
@@ -136,9 +139,11 @@ if (form) {
       if (!data.reference || !data.receivedAt)
         throw new Error("Invalid receipt");
       status.textContent = `${messages.success} ${data.reference}. ${messages.received} ${new Intl.DateTimeFormat(es ? "es-PE" : "en-US", { dateStyle: "medium", timeStyle: "short" }).format(new Date(data.receivedAt))}.`;
+      form.dataset.state = "success";
       completed = true;
       status.focus();
     } catch {
+      form.dataset.state = "error";
       status.textContent = messages.error;
       status.focus();
     } finally {

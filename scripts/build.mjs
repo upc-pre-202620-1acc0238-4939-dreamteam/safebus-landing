@@ -1,12 +1,23 @@
 import { brandMark } from "../src/brand.mjs";
-import { mkdir, copyFile, writeFile } from "node:fs/promises";
+import { mkdir, copyFile, writeFile, readFile } from "node:fs/promises";
 import { render } from "../src/render.mjs";
 import { resolve } from "node:path";
 const root = new URL("../", import.meta.url);
 const dest = new URL("dist/", root);
 await mkdir(new URL("fonts/", dest), { recursive: true });
-for (const file of ["styles.css", "app.js"])
-  await copyFile(new URL(`src/${file}`, root), new URL(file, dest));
+// Bundle enhancement layers into the existing public assets and routes.
+for (const [output, sources] of [
+  ["styles.css", ["styles.css", "polish.css"]],
+  ["app.js", ["app.js", "motion.js"]],
+]) {
+  const parts = await Promise.all(
+    sources.map((file) => readFile(new URL(`src/${file}`, root), "utf8")),
+  );
+  await writeFile(
+    new URL(output, dest),
+    parts.join(output.endsWith(".css") ? "\n\n" : "\n;\n"),
+  );
+}
 for (const weight of [400, 500, 600, 700])
   await copyFile(
     new URL(
