@@ -27,11 +27,11 @@
     seen.add(element);
     const animation = element.animate(
       [
-        { opacity: 0, transform: "translateY(16px)" },
+        { opacity: 0, transform: "translateY(20px)" },
         { opacity: 1, transform: "translateY(0)" },
       ],
       {
-        duration: 580,
+        duration: 420,
         delay,
         easing: "cubic-bezier(.22,1,.36,1)",
         fill: "backwards",
@@ -43,14 +43,14 @@
   const hero = [
     ...document.querySelectorAll(".hero > div:first-child > *, .hero-art"),
   ];
-  hero.forEach((element, index) => reveal(element, index * 75));
+  hero.forEach((element, index) => reveal(element, index * 55));
   if (!preference.matches && "IntersectionObserver" in window) {
     observer = new IntersectionObserver(
       (entries) => {
         entries
           .filter((entry) => entry.isIntersecting)
           .forEach((entry, index) => {
-            reveal(entry.target, Math.min(index % 3, 2) * 75);
+            reveal(entry.target, Math.min(index % 3, 2) * 55);
             observer.unobserve(entry.target);
           });
       },
@@ -59,7 +59,7 @@
     // Avoid nested animations (e.g. a whole flow card and its individual steps).
     document
       .querySelectorAll(
-        "#benefits .card, .flow li, .fleet-section .container > *, .tools .card, .price-card, .contact-form",
+        "main > .section > h2, .section-intro, .flow h3, .flow li, .flow .note, #benefits .card, .fleet-section .container > *, .tools .card, .offline, .pricing > *, .contact .container > *, .footer-inner > *, .video-frame",
       )
       .forEach((element) => observer.observe(element));
   }
@@ -73,4 +73,37 @@
   document.addEventListener("focusin", () =>
     active.forEach((animation) => animation.finish()),
   );
+
+  // Keep the entire illustrated journey alive only while it is visible.
+  // A real pause control also serves users who prefer less motion without an OS setting.
+  const scene = document.querySelector(".hero-scene");
+  const toggle = scene?.querySelector(".scene-toggle");
+  if (scene && toggle) {
+    let paused = false;
+    let visible = true;
+    const pauseLabel = toggle.textContent;
+    const playLabel = toggle.dataset.playLabel;
+    function updateScene() {
+      scene.dataset.motion =
+        !paused && visible && !document.hidden && !preference.matches
+          ? "running"
+          : "paused";
+      toggle.hidden = preference.matches;
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.textContent = paused ? playLabel : pauseLabel;
+    }
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      updateScene();
+    });
+    preference.addEventListener("change", updateScene);
+    document.addEventListener("visibilitychange", updateScene);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        updateScene();
+      }).observe(scene);
+    }
+    updateScene();
+  }
 })();

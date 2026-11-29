@@ -1,5 +1,7 @@
 export const content = {
   en: {
+    pauseMotion: "Pause animation",
+    resumeMotion: "Play animation",
     title: "SafeBus | Public Transport Safety in Lima",
     description:
       "Driver QR validation, priority driver emergencies and passenger reports with evidence for transport companies in Lima and Callao.",
@@ -174,6 +176,8 @@ export const content = {
     backToTop: "Back to top",
   },
   es: {
+    pauseMotion: "Pausar animación",
+    resumeMotion: "Reproducir animación",
     title: "SafeBus | Seguridad en el transporte público",
     description:
       "Validación del conductor con QR, emergencias prioritarias y reportes de pasajeros con evidencia para empresas de transporte de Lima y Callao.",

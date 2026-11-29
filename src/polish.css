@@ -257,13 +257,99 @@ footer .languages a[aria-current] {
     transform: scale(1.15);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* Finite motion settles within five seconds; no perpetual decorative animation. */
-  .hero-phone {
-    animation: phone-float 2200ms ease-in-out 2;
+/* The scene control is outside the image's accessible label. */
+.hero-scene {
+  position: relative;
+  min-width: 0;
+  padding-bottom: 56px;
+}
+.scene-toggle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 14px;
+  transition: background-color 180ms ease;
+}
+.scene-toggle:hover {
+  background: var(--container);
+}
+.hero-scene .hero-phone,
+.hero-shield,
+.hero-bus {
+  will-change: auto;
+}
+@keyframes bus-cruise {
+  0%,
+  100% {
+    translate: 0 0;
   }
-  .hero-phone .case .icon {
-    animation: status-breathe 1800ms ease-in-out 2;
+  25% {
+    translate: 2px -3px;
+  }
+  75% {
+    translate: -1px -2px;
+  }
+}
+@keyframes shield-hover {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes road-travel {
+  to {
+    stroke-dashoffset: -124;
+  }
+}
+@keyframes card-arrival {
+  from {
+    opacity: 0.4;
+    translate: 8px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scene[data-motion] .hero-phone {
+    animation: phone-float 3200ms ease-in-out infinite;
+  }
+  .hero-scene[data-motion] .hero-bus {
+    animation: bus-cruise 2000ms ease-in-out infinite;
+  }
+  .hero-scene[data-motion] .hero-shield {
+    animation: shield-hover 3000ms ease-in-out infinite;
+  }
+  .hero-scene[data-motion] .hero-road {
+    animation: road-travel 1800ms linear infinite;
+  }
+  .hero-scene[data-motion] .case .icon {
+    animation: status-breathe 2400ms ease-in-out infinite;
+  }
+  .hero-scene[data-motion] .case {
+    animation: card-arrival 420ms ease-out both;
+  }
+  .hero-scene .case:nth-child(2) {
+    animation-delay: 100ms;
+  }
+  .hero-scene .case:nth-child(3) {
+    animation-delay: 200ms;
+  }
+  .hero-scene[data-motion="paused"] * {
+    animation-play-state: paused !important;
+  }
+  .hero-scene[data-motion="paused"] .case {
+    animation: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
