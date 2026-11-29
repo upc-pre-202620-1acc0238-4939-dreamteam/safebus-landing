@@ -8,7 +8,8 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 await mkdir("test-results", { recursive: true });
-const context = await browser.newContext();
+// Audit the settled UI; motion and preference changes have separate coverage.
+const context = await browser.newContext({ reducedMotion: "reduce" });
 const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));

@@ -81,10 +81,13 @@ Las páginas de términos resumen únicamente el alcance y uso de datos del info
 
 ## Verificación
 
+El acabado visual está separado en `src/polish.css` y `src/motion.js`. El build los combina con los recursos existentes, sin rutas nuevas ni dependencias adicionales. Conserva los tokens, logo y contenidos bilingües. Los glows usan los colores actuales de marca; las entradas se ejecutan una sola vez, el movimiento decorativo termina en menos de cinco segundos y `prefers-reduced-motion` desactiva las animaciones. El contenido sigue visible sin JavaScript. Los estados visuales del formulario usan `data-state`, sin modificar validaciones ni el contrato de la API.
+
 ```powershell
 npm test
 npx playwright install chromium
 npm run test:ui
+npm run test:motion
 ```
 
 Las pruebas API usan una base temporal y verifican validación, persistencia tras reinicio, idempotencia, privacidad de rutas y límite de solicitudes. Las pruebas Chromium usan una base en memoria y verifican EN/ES, 320/390/768/1440 px, menú y Escape, enlaces, errores de formulario, reintento tras fallo de red, referencia, términos y texto ampliado. Axe revisa criterios automáticos WCAG A/AA en desktop y móvil; estas comprobaciones no sustituyen una auditoría manual integral con lectores de pantalla. Las capturas quedan en `test-results/`.
