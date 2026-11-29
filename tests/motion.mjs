@@ -11,6 +11,39 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${base}/en/`);
+  for (const selector of [".hero-bus", ".hero-road", ".hero-shield"]) {
+    assert.ok(
+      await page
+        .locator(selector)
+        .evaluate((el) =>
+          el.getAnimations().some((a) => a.playState === "running"),
+        ),
+      `${selector} animates`,
+    );
+  }
+  const toggle = page.locator(".scene-toggle");
+  await toggle.click();
+  assert.equal(await toggle.textContent(), "Play animation");
+  assert.equal(
+    await page
+      .locator(".hero-phone .case")
+      .first()
+      .evaluate((el) => getComputedStyle(el).opacity),
+    "1",
+  );
+  assert.equal(
+    await page.locator(".hero-scene").getAttribute("data-motion"),
+    "paused",
+  );
+  assert.ok(
+    await page
+      .locator(".hero-bus")
+      .evaluate((el) =>
+        el.getAnimations().every((a) => a.playState === "paused"),
+      ),
+  );
+  await toggle.click();
+  assert.equal(await toggle.textContent(), "Pause animation");
   assert.ok(
     await page
       .locator(".hero-phone")
@@ -18,6 +51,9 @@ try {
     "Hero animates",
   );
   await page.locator(".price-card").scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => document.querySelector(".hero-scene").dataset.motion === "paused",
+  );
   await page.waitForFunction(() =>
     document.querySelector("header").classList.contains("is-scrolled"),
   );
@@ -31,8 +67,12 @@ try {
     "1",
   );
   await page.goto(`${base}/es/`);
+  assert.equal(await toggle.textContent(), "Pausar animación");
+  await toggle.click();
+  assert.equal(await toggle.textContent(), "Reproducir animación");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.waitForFunction(() => document.getAnimations().length === 0);
+  assert.equal(await toggle.isVisible(), false);
   await page.locator("#contact-form input").first().focus();
   assert.equal(
     await page
