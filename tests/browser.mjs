@@ -20,6 +20,15 @@ try {
       await page.goto(`${base}/${lang}/`);
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator("h1").count(), 1);
+      assert.equal(await page.locator("#videos iframe").count(), 2);
+      for (const frame of await page.locator("#videos iframe").all()) {
+        assert.ok((await frame.getAttribute("title"))?.trim());
+        assert.match(
+          await frame.getAttribute("src"),
+          /^https:\/\/www\.youtube-nocookie\.com\/embed\//,
+        );
+      }
+
       assert.equal(await page.locator(".app-invitation").count(), 2);
       for (const [role, token] of [
         ["company", "c0109df770305a94"],
@@ -44,6 +53,8 @@ try {
       );
       if (width === 1440 || width === 390) {
         const results = await new AxeBuilder({ page })
+          // YouTube internals are external; iframe titles and URLs are asserted above.
+          .exclude("#videos iframe")
           .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
           .analyze();
         assert.deepEqual(

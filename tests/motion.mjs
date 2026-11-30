@@ -130,6 +130,10 @@ try {
       .evaluate((el) => getComputedStyle(el).opacity),
     "1",
   );
+  const beforePreferenceRestore = await page
+    .locator("#benefits .card")
+    .first()
+    .evaluate((el) => window.revealCounts.get(el) || 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page
     .locator("#benefits .card")
@@ -137,11 +141,12 @@ try {
     .evaluate((el) =>
       el.scrollIntoView({ behavior: "instant", block: "center" }),
     );
-  await page.waitForFunction(() =>
-    document
-      .querySelector("#benefits .card")
-      .getAnimations()
-      .some((a) => a.playState === "running"),
+  // Assert that a new reveal started, even if third-party frames delayed the poll.
+  await page.waitForFunction(
+    (before) =>
+      (window.revealCounts.get(document.querySelector("#benefits .card")) ||
+        0) > before,
+    beforePreferenceRestore,
   );
   assert.deepEqual(errors, []);
   await context.close();

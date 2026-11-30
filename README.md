@@ -94,3 +94,5 @@ npm run test:motion
 Las pruebas API usan una base temporal y verifican validación, persistencia tras reinicio, idempotencia, privacidad de rutas y límite de solicitudes. Las pruebas Chromium usan una base en memoria y verifican EN/ES, 320/390/768/1440 px, menú y Escape, enlaces, errores de formulario, reintento tras fallo de red, referencia, términos y texto ampliado. Axe revisa criterios automáticos WCAG A/AA en desktop y móvil; estas comprobaciones no sustituyen una auditoría manual integral con lectores de pantalla. Las capturas quedan en `test-results/`.
 
 Documentación de la API SQLite usada: https://nodejs.org/api/sqlite.html
+
+La auditoría automática de la landing revisa el contenido propio; los títulos y URLs de los iframe se verifican por separado. Se excluye el reproductor remoto de YouTube. El reproductor externo presentó incidencias propias de ARIA y nombres de botones; no se declara auditado ni conforme por las pruebas de SafeBus.
