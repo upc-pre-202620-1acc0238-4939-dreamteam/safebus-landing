@@ -20,6 +20,22 @@ try {
       await page.goto(`${base}/${lang}/`);
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator("h1").count(), 1);
+      assert.equal(await page.locator(".app-invitation").count(), 2);
+      for (const [role, token] of [
+        ["company", "c0109df770305a94"],
+        ["passenger", "3f79c2e7ac747a64"],
+      ]) {
+        const link = page.locator(`.app-invitation[data-app="${role}"]`);
+        assert.equal(
+          await link.getAttribute("href"),
+          `https://appdistribution.firebase.dev/i/${token}`,
+        );
+        assert.equal(await link.getAttribute("target"), "_blank");
+        assert.equal(
+          await link.getAttribute("aria-describedby"),
+          "distribution-note",
+        );
+      }
       assert.ok(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

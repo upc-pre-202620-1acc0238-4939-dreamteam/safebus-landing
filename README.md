@@ -23,6 +23,7 @@ npm start
 ## Arquitectura
 
 - `src/content.mjs`: textos EN/ES, dominio y localización.
+- `src/app-access.mjs`: tarjetas e invitaciones de Firebase App Distribution. Kotlin corresponde a supervisores/conductores; Flutter, exclusivamente a pasajeros. El enlace de Kotlin recibido duplicado se normalizó a una sola URL. Las invitaciones se abren en otra pestaña; el formulario empresarial se conserva debajo sin cambiar la API de contacto.
 - `src/render.mjs`: HTML semántico y componentes reutilizables; las vistas de la app son ilustraciones con datos ficticios.
 - `src/styles.css`: tokens del informe, tipografía, grillas, responsive y estados accesibles.
 - `src/app.js`: menú, teclado, validación, envío y confirmación de contacto.
