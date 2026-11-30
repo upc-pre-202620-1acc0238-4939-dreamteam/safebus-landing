@@ -172,6 +172,19 @@ export const content = {
         "The app previews contain fictional data. Offline alerts remain pending until connectivity returns. These service notes do not replace the final contractual terms to be supplied before service activation.",
       ],
     ],
+    videosTitle: "Get to know SafeBus",
+    videosIntro: "Watch how SafeBus works and meet the team that built it.",
+    videos: [
+      [
+        "About the Product",
+        "A short tour of the driver, passenger and supervisor experience.",
+      ],
+      [
+        "About the Team",
+        "How DreamTeam organized the project and what each member achieved.",
+      ],
+    ],
+    videoSoon: "Video available soon",
     back: "Back to SafeBus",
     backToTop: "Back to top",
   },
@@ -353,7 +366,29 @@ export const content = {
         "Las vistas de la aplicación contienen datos ficticios. Las alertas sin conexión permanecen pendientes hasta recuperarla. Estas notas no sustituyen las condiciones contractuales finales que se proporcionarán antes de activar el servicio.",
       ],
     ],
+    videosTitle: "Conozca SafeBus",
+    videosIntro:
+      "Vea cómo funciona SafeBus y conozca al equipo que lo construyó.",
+    videos: [
+      [
+        "About the Product",
+        "Un recorrido breve por la experiencia del conductor, el pasajero y el supervisor.",
+      ],
+      [
+        "About the Team",
+        "Cómo se organizó DreamTeam en el proyecto y qué logró cada integrante.",
+      ],
+    ],
+    videoSoon: "Video disponible pronto",
     back: "Volver a SafeBus",
     backToTop: "Volver arriba",
   },
+};
+
+// IDs de YouTube de los videos del landing: es la parte final de la URL,
+// p. ej. en https://youtu.be/0qolV7gV23E el ID es "0qolV7gV23E".
+// Mientras un ID esté vacío, la tarjeta muestra "Video disponible pronto".
+export const videoIds = {
+  product: "CmgAapos8QI",
+  team: "UYOXSxXtMzw",
 };

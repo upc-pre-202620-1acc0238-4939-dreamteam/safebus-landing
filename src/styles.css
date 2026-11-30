@@ -1065,7 +1065,10 @@ footer {
   box-shadow: 0 4px 12px rgba(13, 44, 84, 0.25);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease,
+    transform 0.2s ease;
   z-index: 90;
 }
 .back-to-top.visible {
@@ -1078,3 +1081,32 @@ footer {
   background: var(--secondary);
 }
 
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card > p {
+  flex-grow: 1;
+}
+
+.video-card .video-frame {
+  margin-top: 16px;
+}
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  padding: 16px;
+}
+.video-placeholder .icon {
+  font-size: 48px;
+}

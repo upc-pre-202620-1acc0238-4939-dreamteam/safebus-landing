@@ -1,5 +1,5 @@
 import { brandMark } from "./brand.mjs";
-import { content } from "./content.mjs";
+import { content, videoIds } from "./content.mjs";
 const icon = (name) => `<span class="icon" aria-hidden="true">${name}</span>`;
 const logo = () =>
   `<span class="brand">${brandMark()}<span>Safe<span class="brand-bus">Bus</span></span></span>`;
@@ -12,6 +12,16 @@ const steps = (title, items, note) =>
   `<article class="card flow"><h3>${title}</h3><ol>${items.map(([head, body]) => `<li><div><strong>${head}</strong><p>${body}</p></div></li>`).join("")}</ol><p class="note">${note}</p></article>`;
 const fleet = (t) =>
   `<figure class="phone"><div class="phone-heading"><h3>${t.fleet}</h3><span>${t.supervisor}</span></div><div class="fake-input">${t.search}</div><div class="fake-filters">${t.filters.map((f) => `<span>${f} <span aria-hidden="true">⌄</span></span>`).join("")}</div><div class="fake-tabs"><span>${t.map}</span><span>${t.list}</span></div><div class="schematic"><svg viewBox="0 0 300 108" aria-hidden="true"><path d="M55 95V20h185v75ZM60 92l87-70M110 92l86-70" stroke="#D0D7DE" stroke-width="9" fill="none"/><rect x="113" y="30" width="110" height="32" rx="5" fill="white" stroke="#0D2C54"/><text x="126" y="51" fill="#0D2C54" font-family="Inter, sans-serif" font-size="14">DEMO-001</text></svg><small>${t.schematic}</small></div><div class="bus-detail"><small>${icon("info")}${t.sample}</small><strong>DEMO-001</strong><span class="no-emergency">${icon("check_circle")}${t.noEmergency}</span><p>${icon("route")}${t.route}</p><p>${icon("person")}${t.driverSample}</p><p>${icon("location_on")}${t.location}</p><div class="stale">${icon("schedule")}<span><strong>${t.stale}</strong><br>${t.updated}</span></div><p>${icon("group")}${t.occupancy}</p></div><figcaption>${t.preview}</figcaption></figure>`;
+const videos = (t) =>
+  `<section class="container section videos" id="videos" aria-labelledby="videos-title"><h2 id="videos-title">${t.videosTitle}</h2><p class="section-intro">${t.videosIntro}</p><div class="grid two">${t.videos
+    .map(([title, body], index) => {
+      const id = [videoIds.product, videoIds.team][index];
+      const frame = id
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title} — SafeBus" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        : `<div class="video-placeholder">${icon("smart_display")}<span>${t.videoSoon}</span></div>`;
+      return `<article class="card video-card"><h3>${title}</h3><p>${body}</p><div class="video-frame">${frame}</div></article>`;
+    })
+    .join("")}</div></section>`;
 export function render(lang, { terms = false, siteUrl = "" } = {}) {
   const t = content[lang];
   const languageLinks = `<div class="languages" aria-label="${lang === "es" ? "Idioma" : "Language"}"><a href="/en/${terms ? "terms/" : ""}" lang="en" ${lang === "en" ? 'aria-current="page"' : ""}>EN</a><span aria-hidden="true">/</span><a href="/es/${terms ? "terms/" : ""}" lang="es" ${lang === "es" ? 'aria-current="page"' : ""}>ES</a></div>`;
@@ -29,6 +39,7 @@ export function render(lang, { terms = false, siteUrl = "" } = {}) {
   <section class="container section" id="benefits" aria-labelledby="benefits-title"><h2 id="benefits-title">${t.benefitsTitle}</h2><div class="grid three">${t.benefits.map(([i, h, p]) => `<article class="card"><div class="icon-box">${icon(i)}</div><h3>${h}</h3><p>${p}</p></article>`).join("")}</div></section>
   <section class="fleet-section" aria-labelledby="fleet-title"><div class="container grid two align-center"><div><h2 id="fleet-title">${t.fleetTitle}</h2><p>${t.fleetIntro}</p><aside class="fleet-note"><strong>${t.fleetNoteTitle}</strong><p>${t.fleetNote}</p></aside></div>${fleet(t)}</div></section>
   <section class="container section tools" aria-labelledby="tools-title"><h2 id="tools-title">${t.toolsTitle}</h2><div class="grid three">${t.tools.map(([i, h, p], index) => `<article class="card"><div class="icon-box">${icon(i)}</div><h3>${h}</h3>${index === 4 ? `<div class="queue"><small>${t.queue}</small>${cases(t)}</div>` : ""}<p>${p}</p></article>`).join("")}</div><aside class="offline"><strong>${t.offlineTitle}</strong><p>${t.offline}</p></aside></section>
+  ${videos(t)}
   <section class="container section grid two align-center pricing" id="pricing" aria-labelledby="price-title"><div><h2 id="price-title">${t.pricing}</h2><p>${t.pricingIntro}</p></div><div class="card price-card"><h3>${t.price}</h3><p><strong>${t.installation}</strong></p><p>${t.discount}</p>${cta(t)}</div></section>
   <section class="contact" id="contact" aria-labelledby="contact-title"><div class="container grid two align-center"><div><h2 id="contact-title">${t.contactTitle}</h2><p>${t.contactIntro}</p></div><form class="card contact-form" id="contact-form" novalidate><div id="form-status" role="status" tabindex="-1"></div>${["company", "name", "email"].map((f, i) => `<div class="field"><label for="${f}">${t.fields[i]}</label><input id="${f}" name="${f}" type="${f === "email" ? "email" : "text"}" autocomplete="${["organization", "name", "email"][i]}" maxlength="${f === "email" ? 254 : 120}" required aria-describedby="${f}-error"><span class="field-error" id="${f}-error"></span></div>`).join("")}<div class="field"><label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"><span>${t.consent}</span></label><span class="field-error" id="consent-error"></span></div><button class="button primary" type="submit">${t.demo}</button><a class="terms-link" href="/${lang}/terms/">${t.termsLink}</a><noscript><p>${lang === "es" ? "Active JavaScript para enviar este formulario." : "Enable JavaScript to submit this form."}</p></noscript></form></div></section></main>`;
   const title = terms ? `${t.termsTitle} | SafeBus` : t.title;
