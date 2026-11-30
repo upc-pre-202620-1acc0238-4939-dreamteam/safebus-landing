@@ -1,5 +1,33 @@
 export const content = {
   en: {
+    appAccess: {
+      title: "Choose the SafeBus app for you.",
+      intro:
+        "Two apps, one connected service. Select the app for your role to request access.",
+      note: "Each invitation opens Firebase App Distribution in a new tab. Follow its instructions to request access to the app.",
+      company: {
+        audience: "Supervisors and drivers",
+        title: "SafeBus for transport teams",
+        description:
+          "Manage fleet operations as a supervisor or validate your shift and send an emergency as a driver.",
+        features: [
+          "Fleet monitoring and emergency management",
+          "Shift validation and direct driver emergencies",
+        ],
+        action: "Request the company app",
+      },
+      passenger: {
+        audience: "Passengers only",
+        title: "SafeBus for passengers",
+        description:
+          "Verify your bus, start your journey and follow your own requests from the passenger app.",
+        features: [
+          "Bus verification and journey tracking",
+          "Requests with evidence and status updates",
+        ],
+        action: "Request the passenger app",
+      },
+    },
     pauseMotion: "Pause animation",
     resumeMotion: "Play animation",
     title: "SafeBus | Public Transport Safety in Lima",
@@ -141,7 +169,7 @@ export const content = {
     price: "From S/ 99 per bus/month",
     installation: "Installation included",
     discount: "20% discount from three buses",
-    contactTitle: "See how SafeBus can support your company.",
+    contactTitle: "Need a demo for your company?",
     contactIntro:
       "Request a demo to explore driver emergencies, passenger report review and fleet monitoring with your team.",
     fields: ["Company name", "Contact name", "Email"],
@@ -189,6 +217,34 @@ export const content = {
     backToTop: "Back to top",
   },
   es: {
+    appAccess: {
+      title: "Elija la aplicación SafeBus para usted.",
+      intro:
+        "Dos aplicaciones, un servicio conectado. Seleccione la app de su rol para solicitar acceso.",
+      note: "Cada invitación abre Firebase App Distribution en una nueva pestaña. Siga sus indicaciones para solicitar acceso a la aplicación.",
+      company: {
+        audience: "Supervisores y conductores",
+        title: "SafeBus para equipos de transporte",
+        description:
+          "Gestione su flota como supervisor o valide su turno y envíe una emergencia como conductor.",
+        features: [
+          "Supervisión de flota y gestión de emergencias",
+          "Validación de turnos y emergencias directas del conductor",
+        ],
+        action: "Solicitar app de empresa",
+      },
+      passenger: {
+        audience: "Solo pasajeros",
+        title: "SafeBus para pasajeros",
+        description:
+          "Verifique su bus, inicie su viaje y consulte sus propias solicitudes desde la app de pasajeros.",
+        features: [
+          "Verificación del bus y seguimiento del viaje",
+          "Solicitudes con evidencia y consulta de su estado",
+        ],
+        action: "Solicitar app de pasajeros",
+      },
+    },
     pauseMotion: "Pausar animación",
     resumeMotion: "Reproducir animación",
     title: "SafeBus | Seguridad en el transporte público",
@@ -331,7 +387,7 @@ export const content = {
     price: "Desde S/ 99 por bus/mes",
     installation: "Instalación incluida",
     discount: "20 % de descuento desde tres buses",
-    contactTitle: "Conozca cómo SafeBus puede apoyar a su empresa.",
+    contactTitle: "¿Necesita una demostración para su empresa?",
     contactIntro:
       "Solicite una demostración para conocer las emergencias del conductor, la revisión de reportes de pasajeros y la supervisión de flota.",
     fields: [

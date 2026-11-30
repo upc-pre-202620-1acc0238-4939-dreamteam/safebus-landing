@@ -51,7 +51,7 @@
   const targets = [
     ...hero,
     ...document.querySelectorAll(
-      "main > .section > h2, .section-intro, .flow h3, .flow li, .flow .note, #benefits .card, .fleet-section .container > *, .tools .card, .offline, .pricing > *, .contact .container > *, .footer-inner > *, .video-frame",
+      "main > .section > h2, .section-intro, .flow h3, .flow li, .flow .note, #benefits .card, .fleet-section .container > *, .tools .card, .offline, .pricing > *, .contact-intro, .app-access-card, .distribution-note, .contact-support > *, .footer-inner > *, .video-frame",
     ),
   ];
   hero.forEach((element, index) => reveal(element, index * 80));
